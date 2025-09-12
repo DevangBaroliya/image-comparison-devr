@@ -43,7 +43,7 @@ interface FormData {
 const API_URL = import.meta.env.VITE_API_URL;
 
 function App() {
-  const { signOut } = useAuthenticator();
+  const { user, signOut } = useAuthenticator();
   const image1Ref = useRef<HTMLInputElement | null>(null);
   const image2Ref = useRef<HTMLInputElement | null>(null);
   const [preview1, setPreview1] = useState<string | null>(null);
@@ -139,6 +139,7 @@ function App() {
           image1_extension: img1.ext,
           image2_content_type: img2.type,
           image2_extension: img2.ext,
+          userId: user.userId
         },
         {
           headers: { Authorization: `Bearer ${token}` },
